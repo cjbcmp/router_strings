@@ -184,11 +184,11 @@ def create_speed_limit_range_sheet(output_file_path):
                     else: 
                         for row in sheet.iter_rows(min_row=3):
                             row_values = [cell.value for cell in row]
-                            purpose = str(row_values[col_map["用途"]]) if row_values[col_map["用途"]] else ""
-                            dev_type = str(row_values[col_map["设备类型"]]) if row_values[col_map["设备类型"]] else ""
+                            purpose = str(row_values[col_map["用途"]]) if row_values[col_map["用途"]]) else ""
+                            dev_type = str(row_values[col_map["设备类型"]]) if row_values[col_map["设备类型"]]) else ""
                             
                             if ("JZ" in purpose or "ZJ" in purpose) and "有源" in dev_type:
-                                station = str(row_values[col_map["车站名称"]]).strip() if row_values[col_map["车站名称"]] else ""
+                                station = str(row_values[col_map["车站名称"]]).strip() if row_values[col_map["车站名称"]]) else ""
                                 if not station: continue
 
                                 if station not in transponder_data[line_name]:
@@ -488,6 +488,11 @@ def main():
                     return ""
 
                 interlocking_route_num = get_val("联锁进路号")
+
+                if not interlocking_route_num:
+                    print(f"      - 信息: 在第 {row_idx + 1} 行检测到空的 '联锁进路号'，停止处理当前工作表。")
+                    break
+
                 start_signal = get_val("始端信号机")
                 max_code_seq = get_val("最高码序")
                 end_signal = get_val("终端信号机")
